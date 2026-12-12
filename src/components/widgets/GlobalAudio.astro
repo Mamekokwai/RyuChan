@@ -84,10 +84,8 @@ const initialSong = musicList[0] || {};
             // Initial binding
             this.handlePageLoad();
 
-            // Load initial song if needed
-            if (this.playlist.length > 0 && this.audio && !this.audio.src) {
-               this.loadSong(0, false);
-            }
+            // Defer eager remote audio/lyrics fetch until user clicks play (avoids CORS/522 errors on page load)
+            this.updateUI();
             
             // Listen for future navigations
             document.addEventListener('astro:page-load', () => this.handlePageLoad());
@@ -189,7 +187,10 @@ const initialSong = musicList[0] || {};
                 this.audio.addEventListener('ended', () => this.nextSong(true));
                 this.audio.addEventListener('play', () => { this.isPlaying = true; this.updateUI(); });
                 this.audio.addEventListener('pause', () => { this.isPlaying = false; this.updateUI(); });
-                this.audio.addEventListener('error', (e) => console.error("Audio error", e));
+                this.audio.addEventListener('error', () => {
+                    this.isPlaying = false;
+                    this.updateUI();
+                });
                 this.audio.dataset.hasGlobalEvents = "true";
              }
              
@@ -593,8 +594,16 @@ const initialSong = musicList[0] || {};
         }
         
         togglePlay() {
+            if (!this.audio) return;
+            if (!this.audio.src && this.playlist.length > 0) {
+                this.loadSong(this.currentIndex || 0, true);
+                return;
+            }
             if (this.audio.paused) {
-                this.audio.play();
+                this.audio.play().catch(() => {
+                    this.isPlaying = false;
+                    this.updateUI();
+                });
             } else {
                 this.audio.pause();
             }
