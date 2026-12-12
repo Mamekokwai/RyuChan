@@ -1,0 +1,153 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Card from "@/components/temple/Card.astro";
+import { Icon } from "astro-icon/components";
+
+const COMMISSION_STATUS = {
+  open: true,
+  label: "开放咨询中 · 欢迎带需求私信",
+  schedule: "排期按确认顺序安排，加急/商用请提前说明",
+};
+
+const SAMPLES = [
+  {
+    title: "角色立绘 / 氛围插画",
+    tag: "清透水彩感 · 精细服饰与光影",
+    desc: "适合角色立绘、同人纪念图、曲绘/封面与高完成度个人收藏。",
+    image: "https://pic.nywerya.xyz/pic/%E7%BB%98%E7%94%BB/%E5%A5%B6%E8%8C%B6.jpg",
+  },
+  {
+    title: "精致半身 / 头像插画",
+    tag: "高颜值面部 · 通透氛围配色",
+    desc: "适合个人头像、主页头图、角色纪念半身与轻背景氛围图。",
+    image: "https://pic.nywerya.xyz/pic/%E7%BB%98%E7%94%BB/250509%E8%B4%B5%E5%A6%87%E5%B9%BD%E9%A6%99.jpg",
+  },
+  {
+    title: "Q 版角色 / 表情包 / 周边设计",
+    tag: "亚克力立牌 · 明信片 · 票根",
+    desc: "适合同人社团周边、个人 Q 版头像、明信片与活动宣传物料。",
+    image: "https://pic.nywerya.xyz/pic/%E7%BB%98%E7%94%BB/260225%E5%B9%BD%E9%A6%99%E7%A8%BF%E4%BB%B6-%E6%9B%BE%E5%B9%BF.jpg",
+  },
+];
+---
+
+<BaseLayout title="约稿说明" description="Nywerya 插画约稿说明、例图展示与合作方式" isIndexed={true}>
+  <Card class="p-5 md:p-8 space-y-10">
+    <!-- Header & Status -->
+    <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-base-200 pb-6">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold flex items-center gap-3">
+          <Icon name="lucide:sparkles" class="text-primary w-8 h-8" />
+          <span>约稿与合作说明</span>
+        </h1>
+        <p class="text-base-content/70 mt-2">
+          擅长清透水彩感日系二次元角色、东方 Project 同人、精致服饰与氛围插画，也承接周边/票根平面延展。
+        </p>
+      </div>
+      <div class="flex flex-col items-start md:items-end gap-1.5 shrink-0">
+        <span class={`badge badge-lg gap-2 py-3 px-4 font-semibold ${COMMISSION_STATUS.open ? "badge-success text-success-content" : "badge-neutral"}`}>
+          <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
+          {COMMISSION_STATUS.label}
+        </span>
+        <span class="text-xs text-base-content/60">{COMMISSION_STATUS.schedule}</span>
+      </div>
+    </section>
+
+    <!-- Sample Gallery -->
+    <section>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-2xl font-bold flex items-center gap-2">
+          <Icon name="lucide:image" class="w-6 h-6 text-primary" />
+          <span>代表例图与业务范围</span>
+        </h2>
+        <a href="/album" class="btn btn-sm btn-ghost text-primary gap-1">
+          <span>查看全部绘日记</span>
+          <Icon name="lucide:arrow-right" class="w-4 h-4" />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {SAMPLES.map((item) => (
+          <div class="card bg-base-200/40 border border-base-200 overflow-hidden hover:shadow-lg transition-all duration-300">
+            <figure class="aspect-[4/5] bg-base-200 overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.title}
+                loading="lazy"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+            </figure>
+            <div class="card-body p-4 gap-2">
+              <h3 class="card-title text-lg">{item.title}</h3>
+              <span class="badge badge-primary badge-outline badge-sm">{item.tag}</span>
+              <p class="text-sm text-base-content/75 leading-relaxed">{item.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Process & Rules -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-base-200/40 rounded-2xl p-5 border border-base-200">
+        <h2 class="text-xl font-bold flex items-center gap-2 mb-3">
+          <Icon name="lucide:list-checks" class="w-5 h-5 text-primary" />
+          <span>合作流程</span>
+        </h2>
+        <ol class="space-y-2.5 text-sm text-base-content/80 list-decimal list-inside">
+          <li><strong>沟通需求</strong>：提供角色设定图、参考氛围/动作、尺寸用途（私稿/无料/商用）及期望截稿时间。</li>
+          <li><strong>确认排期与报价</strong>：按构图复杂度与用途确认具体档期及价格。</li>
+          <li><strong>分阶段确认</strong>：草稿（确认动态构图）→ 线稿/铺色（确认配色与细节）→ 成图交付高清原图。</li>
+          <li><strong>交付与售后</strong>：交付无水印高清 PNG/JPG，成图阶段支持小范围调色微调。</li>
+        </ol>
+      </div>
+
+      <div class="bg-base-200/40 rounded-2xl p-5 border border-base-200">
+        <h2 class="text-xl font-bold flex items-center gap-2 mb-3">
+          <Icon name="lucide:shield-alert" class="w-5 h-5 text-warning" />
+          <span>版权与约稿须知</span>
+        </h2>
+        <ul class="space-y-2.5 text-sm text-base-content/80 list-disc list-inside">
+          <li><strong>严禁 AI 投喂</strong>：所有稿件无论私稿或商稿，均严禁用于任何 AI 模型训练、图生图或二次生成。</li>
+          <li><strong>用途区分</strong>：默认报价为个人非商用收藏；用于商用、买断、直播间/VUP 运营或大批量印刷请提前说明。</li>
+          <li><strong>作品展示权</strong>：画师默认保留打水印后的作品集展示权（如需保密不公开请提前沟通买断）。</li>
+          <li><strong>擅长范围</strong>：日系美少女、东方 Project、二次元同人/OC、清爽治愈与花卉自然氛围。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="rounded-2xl bg-primary/10 border border-primary/20 p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold mb-1">准备好聊一聊你的想法了吗？</h2>
+        <p class="text-sm text-base-content/75">
+          欢迎直接发送角色设定与需求到邮箱或 QQ，也可以在 B 站 / Pixiv / X 私信联系。
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href="mailto:nywerya@gmail.com" class="btn btn-primary btn-sm gap-2 rounded-xl">
+          <Icon name="ri:mail-line" class="w-4 h-4" />
+          <span>nywerya@gmail.com</span>
+        </a>
+        <a
+          href="http://wpa.qq.com/msgrd?v=3&uin=2977877257&site=qq&menu=yes"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm gap-2 rounded-xl"
+        >
+          <Icon name="ri:qq-line" class="w-4 h-4" />
+          <span>QQ 咨询</span>
+        </a>
+        <a
+          href="https://space.bilibili.com/491487822"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm gap-2 rounded-xl"
+        >
+          <Icon name="ri:bilibili-line" class="w-4 h-4" />
+          <span>B站私信</span>
+        </a>
+      </div>
+    </section>
+  </Card>
+</BaseLayout>

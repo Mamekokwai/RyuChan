@@ -47,16 +47,24 @@ site:
       title: Projects
       subtitle: 展示一些个人搭建的项目，搬运工！
     album:
-      title: Albums
-      subtitle: 记录生活中的美好瞬间，分享我的照片故事
+      title: 绘日记
+      subtitle: 清透水彩感插画作品集 · 每一笔都是时光的印记
+    commission:
+      title: 约稿说明
+      subtitle: 欢迎约稿合作 · 商业插画 / 同人立绘 / Q版与周边设计
     music:
       title: Cloud Music
       subtitle: 沉浸式享受音乐时光
   menu:
-    - id: write
-      text: 写作
-      href: /write
-      svg: material-symbols:edit-square-outline-rounded
+    - id: album
+      text: 绘日记
+      href: /album
+      svg: material-symbols:photo-library-outline-rounded
+      target: _self
+    - id: commission
+      text: 约稿
+      href: /commission
+      svg: lucide:sparkles
       target: _self
     - id: navigation
       text: 导航
@@ -67,11 +75,6 @@ site:
       text: 追番
       href: /anime
       svg: material-symbols:movie-outline
-      target: _self
-    - id: album
-      text: 相册
-      href: /album
-      svg: material-symbols:photo-library-outline-rounded
       target: _self
     - id: music
       text: 音乐
@@ -137,10 +140,6 @@ user:
   qr_alipay: /Alipay.jpg
   sidebar:
     social:
-      - href: mailto:nywerya@gmail.com
-        title: Email
-        ariaLabel: Email
-        svg: ri:mail-line
       - href: https://space.bilibili.com/491487822
         ariaLabel: Bilibili
         title: Bilibili
@@ -149,29 +148,41 @@ user:
         ariaLabel: Pixiv
         title: Pixiv
         svg: simple-icons:pixiv
+      - href: https://x.com/nywerya
+        ariaLabel: X (Twitter)
+        title: X (Twitter)
+        svg: ri:twitter-line
+      - href: mailto:nywerya@gmail.com
+        title: Email
+        ariaLabel: Email
+        svg: ri:mail-line
       - href: https://github.com/Mamekokwai
         ariaLabel: Github
         title: Github
         svg: ri:github-line
   footer:
     social:
-      - href: https://github.com/Mamekokwai
-        ariaLabel: Github
-        title: Github
-        svg: ri:github-line
       - href: https://space.bilibili.com/491487822
         ariaLabel: BiliBili
         title: BiliBili
         svg: ri:bilibili-line
+      - href: https://www.pixiv.net/users/31017441
+        ariaLabel: Pixiv
+        title: Pixiv
+        svg: simple-icons:pixiv
       - href: https://x.com/nywerya
         ariaLabel: X(twitter)
         title: X(twitter)
         svg: ri:twitter-line
+      - href: https://github.com/Mamekokwai
+        ariaLabel: Github
+        title: Github
+        svg: ri:github-line
       - href: http://wpa.qq.com/msgrd?v=3&uin=2977877257&site=qq&menu=yes
         ariaLabel: QQ
         title: QQ
         svg: ri:qq-line
-      - href: https://www.goofish.com/personal?spm=a21ybx.home.nav.1.4c053da6nbTQS7
+      - href: https://www.goofish.com/personal
         title: Xianyu
         ariaLabel: Xianyu
         svg: ri:shopping-bag-line
