@@ -7,17 +7,7 @@ import GitHubStats from "@/components/mdx/GitHubStats.astro";
 
 <BaseLayout title="About" isIndexed={false}>
   <Card class="p-4 md:p-8 relative">
-    
-<!-- 编辑按钮 -->
-    <a
-      href="/about-edit"
-      class="absolute top-4 right-4 md:top-6 md:right-6 btn btn-sm btn-primary gap-2 rounded-xl font-semibold shadow-lg shadow-primary/20 z-10"
-      title="在线编辑代码"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg>编辑
-    </a>
-
-    <div class="space-y-10 mb-8 mt-10 md:mt-0">
+    <div class="space-y-10 mb-8">
       <!-- Profile Section -->
       <section class="flex flex-col md:flex-row gap-8 items-center md:items-start">
         <div class="avatar">
@@ -30,9 +20,44 @@ import GitHubStats from "@/components/mdx/GitHubStats.astro";
 
         <div class="flex-1 text-center md:text-left">
           <h1 class="text-3xl md:text-4xl font-bold mb-2">Nywerya</h1>
-          <p class="text-xl text-base-content/80 mb-4">嵌入式开发者 · 业余画师 · 键盘玩家</p>
+          <p class="text-xl text-base-content/80 mb-4">清透水彩感插画师 · 嵌入式开发者 · 键盘/3D打印玩家</p>
 
-          <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
+          <div class="flex flex-wrap gap-2.5 justify-center md:justify-start mb-6">
+            <a href="/album" class="btn btn-sm btn-primary gap-2">
+              <Icon name="lucide:palette" class="w-4 h-4" />
+              <span>绘日记画廊</span>
+            </a>
+            <a href="/commission" class="btn btn-sm btn-secondary btn-outline gap-2">
+              <Icon name="lucide:sparkles" class="w-4 h-4" />
+              <span>约稿合作</span>
+            </a>
+            <a
+              href="https://space.bilibili.com/491487822"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline gap-2"
+            >
+              <Icon name="ri:bilibili-line" class="w-4 h-4" />
+              <span>Bilibili</span>
+            </a>
+            <a
+              href="https://www.pixiv.net/users/31017441"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline gap-2"
+            >
+              <Icon name="simple-icons:pixiv" class="w-4 h-4" />
+              <span>Pixiv</span>
+            </a>
+            <a
+              href="https://x.com/nywerya"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-sm btn-outline gap-2"
+            >
+              <Icon name="ri:twitter-line" class="w-4 h-4" />
+              <span>X</span>
+            </a>
             <a
               href="https://github.com/Mamekokwai"
               target="_blank"
@@ -42,52 +67,31 @@ import GitHubStats from "@/components/mdx/GitHubStats.astro";
               <Icon name="lucide:github" class="w-4 h-4" />
               <span>GitHub</span>
             </a>
-            <a href="/blog" class="btn btn-sm btn-outline gap-2">
-              <Icon name="lucide:pen-line" class="w-4 h-4" />
-              <span>Blog</span>
-            </a>
           </div>
 
           <div class="text-base-content/80 leading-relaxed">
             <p>👋 你好，我是 Nywerya。</p>
-            <p class="mt-2">🔧 目前就读计算机科学与技术专业，方向是嵌入式软件开发。写过 STC 单片机固件、调过串口屏、焊过电路板，也折腾过 Qt 桌面应用和 VSCode 开发环境。</p>
-            <p class="mt-2">🎨 课余时间沉迷绘画（SAI2 / CSP）、3D 打印和客制化键盘。享受从代码到实物、从像素到画布的创造过程。</p>
-            <p class="mt-2">🖥️ 热爱开源，自己托管博客、折腾服务器、写教程记录踩坑经验，相信「学过的最好方式就是写出来」。</p>
+            <p class="mt-2">🎨 <strong>插画创作</strong>：长期深耕东方 Project 及二次元角色插画（SAI2 / CSP），偏爱清透水彩纸肌理与温暖通透的光影氛围，同时也承接个人/同人约稿与明信片、票根等周边设计。</p>
+            <p class="mt-2">🔧 <strong>技术与硬核爱好</strong>：计算机科学与技术专业，方向嵌入式软件开发；写过单片机固件、调过硬件驱动，也沉迷 3D 打印、客制化键盘与自托管个人站点，享受从代码到实物、从像素到画布的创造过程。</p>
           </div>
         </div>
       </section>
 
       <!-- About This Site -->
       <section>
-        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
+        <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
           <Icon name="lucide:info" class="w-6 h-6 text-primary" />
-          <span>关于本站</span>
+          <span>关于本站与版权声明</span>
         </h2>
 
         <div class="prose prose-base dark:prose-invert max-w-none">
           <p>
-            这里是我的个人博客，记录技术踩坑、工具配置、项目总结和生活碎片。基于 Astro 5.0+ & Tailwind CSS 构建，部署在自个儿的服务器上。
+            这里是我的个人独立空间，一半是存放 2024 年至今画作的 <a href="/album">「绘日记」作品集</a>，一半是记录嵌入式、自托管与工具踩坑的技术博客。基于 Astro 5 &amp; Tailwind CSS 构建，图片与数据完全自托管。
           </p>
-
-          <h3 class="text-xl font-bold mt-4 mb-2">🌟 核心特色</h3>
-          <ul class="list-disc list-inside space-y-1">
-            <li>📝 <strong>在线发布</strong>：无需本地环境，浏览器中直接编写和发布文章</li>
-            <li>⚙️ <strong>可视化配置</strong>：Web 界面管理网站设置，零代码操作</li>
-            <li>🚀 <strong>极速体验</strong>：基于 Astro 构建，提供极速的访问速度与优秀的 SEO</li>
-            <li>🎨 <strong>优雅设计</strong>：使用 Tailwind CSS 与 daisyUI，支持深色/浅色主题</li>
-            <li>📱 <strong>完美适配</strong>：移动端优先的响应式设计，优化卡片布局与网格导航</li>
-            <li>🔍 <strong>智能搜索</strong>：集成 Pagefind，毫秒级全文搜索</li>
-            <li>⚡ <strong>流畅动画</strong>：ClientRouter 实现丝滑的页面过渡效果</li>
-          </ul>
-
-          <h3 class="text-xl font-bold mt-4 mb-2">🎯 功能亮点</h3>
-          <ul class="list-disc list-inside space-y-1">
-            <li>📚 <strong>追番管理</strong>：集成 TMDB API，记录和分享喜欢的动漫作品</li>
-            <li>🧭 <strong>网站导航</strong>：分类整理常用工具和资源链接</li>
-            <li>👥 <strong>友链展示</strong>：展示朋友们的优秀博客和项目</li>
-            <li>📊 <strong>数据统计</strong>：集成 Umami 分析，了解网站访问情况</li>
-            <li>💬 <strong>评论系统</strong>：集成 Twikoo，与读者互动交流</li>
-          </ul>
+          <div class="alert alert-warning not-prose mt-4 text-sm">
+            <Icon name="lucide:shield-alert" class="w-5 h-5 shrink-0" />
+            <span>版权声明：本站所有个人画作均严格禁止投喂一切 AI 训练模型，禁止未经授权的商用与二次转载；欢迎通过 <a href="/commission" class="link font-semibold">约稿页面</a> 或邮件联系合作。</span>
+          </div>
         </div>
       </section>
 

@@ -49,6 +49,15 @@ export default function AlbumToolbar() {
     openAdmin(newAlbum.id)
   }
 
+  const showAdminEntry =
+    isAuth ||
+    isEditMode ||
+    (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('admin') === '1')
+
+  if (!showAdminEntry) {
+    return null
+  }
+
   if (!isEditMode) {
     return (
       <button
