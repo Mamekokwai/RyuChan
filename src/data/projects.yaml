@@ -1,1 +1,15 @@
-[]
+- name: MameKeyNote
+  avatar: https://mamekeynote.nywerya.xyz/mamekeynote-icon.svg
+  description: 本地优先、零数据库的快捷键可视化记录工具。提供 Windows 桌面端（Tauri v2）、Obsidian 双向编辑插件与零安装在线编辑器，支持修饰键分层、纯矢量 SVG/PNG 出图与 KLE 自定义配列。
+  url: https://mamekeynote.nywerya.xyz/
+  badge: 桌面端 · 在线编辑器
+- name: MameKeyNote (Obsidian 插件)
+  avatar: https://mamekeynote.nywerya.xyz/mamekeynote-icon.svg
+  description: 已正式上架 Obsidian 官方社区插件市场（桌面端 & 移动端全支持）。在笔记中用 mamehotkey 代码块实时渲染、点击编辑快捷键，并支持一键复制高清 PNG。
+  url: https://community.obsidian.md/plugins/mamekeynote
+  badge: Obsidian 官方插件
+- name: MameKeyNote (GitHub 开源仓库)
+  avatar: https://mamekeynote.nywerya.xyz/mamekeynote-icon.svg
+  description: MameKeyNote 开源源码与 Windows 安装包 / 插件发行版下载（MIT 协议）。
+  url: https://github.com/Mamekokwai/MameKeyNote
+  badge: 开源 · MIT

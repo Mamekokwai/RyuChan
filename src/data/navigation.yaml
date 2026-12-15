@@ -10,6 +10,24 @@
       badge: 原创作品
       badgeIcon: lucide:sparkles
       badgeColor: '#80ded0'
+    - name: MameKeyNote
+      avatar: https://mamekeynote.nywerya.xyz/mamekeynote-icon.svg
+      description: 快捷键可视化记录工具（Windows 桌面端 + Obsidian 插件 + 在线编辑器），支持修饰键分层、纯净 SVG/PNG 出图与 KLE 配列
+      url: https://mamekeynote.nywerya.xyz/
+      category: 我的作品
+      id: ART002
+      badge: 原创开源
+      badgeIcon: lucide:keyboard
+      badgeColor: '#63adf1'
+    - name: MameKeyNote (Obsidian)
+      avatar: https://mamekeynote.nywerya.xyz/mamekeynote-icon.svg
+      description: 已上架 Obsidian 官方社区插件市场，笔记内实时渲染与点击编辑快捷键图块（桌面 & 移动端）
+      url: https://community.obsidian.md/plugins/mamekeynote
+      category: 我的作品
+      id: ART003
+      badge: Obsidian 插件
+      badgeIcon: lucide:blocks
+      badgeColor: '#a78bfa'
 - title: 开发工具
   icon: lucide:code
   items:
